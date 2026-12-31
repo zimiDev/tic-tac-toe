@@ -40,6 +40,8 @@ class TicTacToe:
         root = self.current
         other = "X" if root == "O" else "O"
 
+        cache = {}
+
         def score(turn, depth):
             if self.is_winner(root):
                 return 10-depth
@@ -48,12 +50,16 @@ class TicTacToe:
             moves = self.available()
             if not moves:
                 return 0
+            key = (tuple(tuple(row) for row in self.board), turn, depth)
+            if key in cache:
+                return cache[key]
             values = []
             for r,c in moves:
                 self.board[r][c] = turn
                 values.append(score(other if turn == root else root, depth+1))
                 self.board[r][c] = " "
-            return max(values) if turn == root else min(values)
+            cache[key] = max(values) if turn == root else min(values)
+            return cache[key]
 
         if self.is_winner(root) or self.is_winner(other) or not self.available():
             return None
