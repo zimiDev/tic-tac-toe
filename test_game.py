@@ -39,3 +39,19 @@ class GameTests(unittest.TestCase):
         self.assertEqual(game.board, before)
         game.board = [list("XX "), list(" O "), list("   ")]
         self.assertEqual(game.best_move(), (0,2))
+
+    def test_cpu_never_loses_against_any_human_move(self):
+        game = Game()
+        def explore():
+            if game.is_winner("X"):
+                self.fail("Optimal CPU lost")
+            if game.is_winner("O") or game.is_draw():
+                return
+            moves = [game.best_move()] if game.current == "O" else game.available()
+            for r, c in moves:
+                game.make_move(r, c)
+                game.switch_player()
+                explore()
+                game.switch_player()
+                game.board[r][c] = " "
+        explore()
