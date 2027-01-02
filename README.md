@@ -13,7 +13,7 @@ Enter row and column numbers from 0 to 2. X starts. Invalid and occupied moves d
 
 Learning focus: OOP, recursion, adversarial search, game-state validation and regression tests.
 
-## Professional upgrade 2.0
+## Search cache
 
 Minimax uses a local transposition cache keyed by board, player and depth to avoid recomputing repeated positions. A regression test explores every legal human response against the deterministic CPU and checks that it never loses. The board is restored after each search.
 
